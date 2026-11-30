@@ -1,0 +1,251 @@
+/* Contact page (/contact), from Figma "KALQY Sales — Contact & Get Started". Shares the .hw-* background, type, button, split and
+   gutter rules from how-it-works.css and the enquiry form (.fs-*) from for-schools.css; only what is specific to this page is .ct-*.
+   Desktop values are the Figma values at 1440px; tablet (721–1100px) and mobile (≤720px) follow how-it-works.css. */
+
+/* ---------- intro: copy + mint blob + the boar ---------- */
+.ct-intro {
+  min-height: 367px;
+}
+.ct-intro .hw-bg {
+  background: var(--hw-wave) 0 0 / 100% 100% no-repeat;
+}
+.ct-intro__copy {
+  max-width: min(1000px, calc(100% - 300px));
+}
+.ct-h1 {
+  font-size: clamp(2.5rem, 4.72vw, 4.25rem);
+}
+.ct-intro__blob {
+  position: absolute;
+  right: calc(var(--hw-gutter) + 4px);
+  top: 105px;
+  width: 252px;
+  height: 252px;
+  border-radius: 50%;
+  background: #cff3e4;
+  z-index: -1;
+}
+.ct-intro__char {
+  position: absolute;
+  right: calc(var(--hw-gutter) + 40px);
+  top: 79px;
+  width: 180px;
+  height: 288px;
+  object-fit: contain;
+  z-index: -1;
+}
+
+/* ---------- contact information + form ---------- */
+.ct-split > * {
+  flex: 1 1 0;
+}
+.ct-info {
+  gap: 32px;
+}
+.ct-h2 {
+  font-size: clamp(1.75rem, 2.78vw, 2.5rem);
+}
+.ct-h2 span {
+  display: block;
+}
+.ct-info__item {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+.ct-info__item h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--rd-ink);
+}
+.ct-info__item p,
+.ct-info__item address {
+  margin: 0;
+  font-style: normal;
+  line-height: 1.6;
+  color: var(--rd-secondary);
+}
+.ct-info__item a {
+  color: inherit;
+  text-decoration: none;
+}
+.ct-info__item a:hover {
+  color: var(--adventure-blue);
+}
+.ct-info__rule {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: #dadae6;
+}
+.ct-info__legal {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--rd-secondary);
+}
+.ct-info__note {
+  width: 100%;
+  margin: 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: #ffd7d7;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--rd-ink);
+}
+
+/* ---------- validation + confirmation states ---------- */
+.ct-states {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.ct-h2--36 {
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+}
+.ct-states__cols {
+  display: flex;
+  align-items: stretch;
+  gap: 32px;
+}
+.ct-states__slot {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+}
+.ct-state {
+  flex: 1;
+}
+.ct-state__title {
+  font-size: 1.625rem !important;
+}
+.ct-state .fs-form__submit {
+  align-self: flex-start;
+  pointer-events: none;
+}
+.ct-state input {
+  pointer-events: none;
+}
+
+/* ---------- desktop footer for this page: the background runs behind the wave band; the footer mascot is the boy ---------- */
+@media (min-width: 1101px) {
+  .ct-states .hw-bg {
+    bottom: -384px; /* section + 344px wave band + 40px tucked under the footer body, like .fp-close */
+  }
+  body.fp-page.ct-page .rd-footer__lion {
+    content: url("/images/hero/boy.png");
+    right: 31px;
+    top: -48px;
+    width: 144px;
+    height: 232px;
+  }
+}
+
+/* ---------- tablet ---------- */
+@media (min-width: 721px) and (max-width: 1100px) {
+  .ct-intro {
+    min-height: 0;
+    padding-block: 56px 72px;
+  }
+  .ct-intro__copy {
+    max-width: 480px;
+  }
+  .ct-h1 {
+    font-size: 48px;
+    line-height: 50px;
+  }
+  .ct-intro__blob {
+    right: 40px;
+    top: 64px;
+    width: 200px;
+    height: 200px;
+  }
+  .ct-intro__char {
+    right: 66px;
+    top: 44px;
+    width: 140px;
+    height: 224px;
+  }
+  .ct-h2 {
+    font-size: 36px;
+    line-height: 41px;
+  }
+  .ct-info {
+    gap: 28px;
+  }
+  .ct-info__item h3 {
+    font-size: 22px;
+  }
+  .ct-states__cols {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .ct-states .hw-bg {
+    bottom: -170px; /* the footer wave band is 170px tall on tablet */
+  }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 720px) {
+  .ct-intro {
+    min-height: 0;
+    padding-top: 40px;
+    padding-bottom: 280px; /* room for the blob and character under the copy */
+  }
+  .ct-intro__copy {
+    max-width: none;
+  }
+  .ct-h1 {
+    font-size: 34px;
+    line-height: 37.5px;
+  }
+  .ct-intro__blob {
+    right: auto;
+    left: calc(50% - 90px);
+    top: auto;
+    bottom: 28px;
+    width: 180px;
+    height: 180px;
+  }
+  .ct-intro__char {
+    right: auto;
+    left: calc(50% - 56px);
+    top: auto;
+    bottom: 16px;
+    width: 112px;
+    height: 180px;
+  }
+  .ct-h2 {
+    font-size: 30px;
+    line-height: 34px;
+  }
+  .ct-info {
+    gap: 24px;
+  }
+  .ct-info__item {
+    gap: 8px;
+  }
+  .ct-info__item h3 {
+    font-size: 22px;
+  }
+  .ct-states {
+    gap: 32px;
+  }
+  .ct-h2--36 {
+    font-size: 30px;
+    line-height: 34px;
+  }
+  .ct-states__cols {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .ct-states .hw-bg {
+    bottom: -93px; /* the footer wave band is 93px tall on mobile */
+  }
+}
