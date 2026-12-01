@@ -16,6 +16,7 @@ import * as Privacy from "@/pages/Privacy";
 import * as HowItWorks from "@/pages/HowItWorks";
 import * as ForParents from "@/pages/ForParents";
 import * as Schools from "@/pages/Schools";
+import * as Kit from "@/pages/Kit";
 import * as Terms from "@/pages/Terms";
 import * as Testimonials from "@/pages/Testimonials";
 import * as NotFound from "@/pages/NotFound";
@@ -70,6 +71,7 @@ const routes = [
   ["/how-it-works", HowItWorks],
   ["/for-parents", ForParents],
   ["/schools", Schools],
+  ["/kit", Kit],
   ["/terms", Terms],
   ["/testimonials", Testimonials],
   ["*", NotFound],

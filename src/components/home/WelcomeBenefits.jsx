@@ -165,9 +165,9 @@ export function WelcomeBenefits() {
               <Link href="/product#demo" className="rd-btn rd-btn--ink">
                 <span aria-hidden="true">▶</span> Watch demo
               </Link>
-              <LeadButton className="rd-btn rd-btn--outline rd-btn--app-line">
+              <Link href="/kit" className="rd-btn rd-btn--outline rd-btn--app-line">
                 Get the Kalqy Kit
-              </LeadButton>
+              </Link>
             </M.div>
             {pager}
           </M.div>
@@ -192,9 +192,9 @@ export function WelcomeBenefits() {
               <li className="is-limited">Limited-time price</li>
             </M.ul>
             <M.div className="rd-actions" variants={heroLine}>
-              <LeadButton className="rd-btn rd-btn--violet rd-btn--app">
+              <Link href="/kit" className="rd-btn rd-btn--violet rd-btn--app">
                 Get the Kalqy Kit for ₹4,999
-              </LeadButton>
+              </Link>
               <Link href="/product" className="rd-btn rd-btn--outline rd-btn--app-line">
                 See what’s inside
               </Link>
