@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { m as M } from "framer-motion";
 import Image from "@/components/common/Image";
 import Link from "@/components/common/Link";
-import { LeadButton } from "@/components/lead/LeadButton";
 import { Stagger, StaggerItem, spring } from "@/components/motion/primitives";
 
 // Hero entrance: the copy lines rise in one after another, then the visual settles in.
@@ -223,9 +222,9 @@ export function WelcomeBenefits() {
               <span className="rd-price-line__note">for the complete ecosystem</span>
             </M.div>
             <M.div className="rd-actions" variants={heroLine}>
-              <LeadButton className="rd-btn rd-btn--primary fx-glow">
+              <Link href="/kit" className="rd-btn rd-btn--primary fx-glow">
                 Explore the KALQY Kit
-              </LeadButton>
+              </Link>
               <Link href="/product" className="rd-btn rd-btn--outline">
                 Discover How It Works
               </Link>
@@ -256,9 +255,9 @@ export function WelcomeBenefits() {
               ))}
             </M.ul>
             <M.div className="rd-actions" variants={heroLine}>
-              <LeadButton className="rd-btn rd-btn--violet rd-btn--app">
+              <Link href="/kit" className="rd-btn rd-btn--violet rd-btn--app">
                 Get the app with the Kalqy Kit
-              </LeadButton>
+              </Link>
               <Link href="/product" className="rd-btn rd-btn--outline rd-btn--app-line">
                 See what it does
               </Link>

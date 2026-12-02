@@ -250,3 +250,23 @@
 .rd-footer__top:active {
   scale: 0.94;
 }
+
+/* ---------- gentle idle bob for characters (see components/motion/Float.jsx) ----------
+   Uses the individual `translate` / `rotate` properties so it composes with any transform the element already has.
+   Switched off by the global prefers-reduced-motion rule in global.css. */
+@keyframes kt-bob-a {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
+}
+@keyframes kt-bob-b {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -7px; rotate: 2.5deg; }
+}
+@keyframes kt-bob-c {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  33% { translate: 3px -6px; rotate: -2deg; }
+  66% { translate: -3px -3px; rotate: 2deg; }
+}
+.kt-float--1 { animation: kt-bob-a 5.2s ease-in-out 1.2s infinite; }
+.kt-float--2 { animation: kt-bob-b 6.4s ease-in-out 1.6s infinite; }
+.kt-float--3 { animation: kt-bob-c 7.2s ease-in-out 1s infinite; }

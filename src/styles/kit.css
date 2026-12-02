@@ -157,10 +157,50 @@
   inset: 0 0 -40px;
   z-index: -1;
   background:
-    radial-gradient(620px 620px at 0% 45%, rgba(255, 233, 242, 0.9), transparent 70%),
-    radial-gradient(760px 520px at 45% 0%, rgba(233, 230, 255, 0.9), transparent 70%),
-    radial-gradient(640px 640px at 95% 40%, rgba(255, 246, 222, 0.9), transparent 70%),
-    #faf8f3;
+    radial-gradient(520px 300px at 8% 0%, rgba(255, 238, 205, 0.95), transparent 70%),
+    radial-gradient(520px 300px at 92% 0%, rgba(255, 236, 200, 0.9), transparent 70%),
+    radial-gradient(900px 700px at 78% 60%, rgba(222, 224, 255, 0.95), transparent 70%),
+    linear-gradient(180deg, #f6f3fd 0%, #eeeefd 60%, #f3f1fb 100%);
+}
+.kt-hero,
+.kt-hero button,
+.kt-hero .kt-buy h1,
+.kt-hero .kt-price strong,
+.kt-hero .kt-sticker b,
+.kt-hero .kt-timer b {
+  font-family: "Inter", var(--font-body);
+}
+.kt-timer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.kt-timer__label {
+  margin-right: 4px;
+}
+.kt-timer__box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 50px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #20213a;
+  color: #fff;
+  line-height: 1;
+}
+.kt-timer__box b {
+  font-size: 18px;
+  font-weight: 700;
+}
+.kt-timer__box small {
+  margin-top: 3px;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  opacity: 0.8;
 }
 .kt-hero__inner {
   max-width: 1280px;
@@ -323,10 +363,11 @@
 }
 .kt-buy h1 {
   font-family: var(--kt-display);
-  font-size: 52px;
-  font-weight: 700;
-  line-height: 1.05;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.1;
   letter-spacing: -0.02em;
+  color: #20213a;
 }
 .kt-buy__lead {
   font-size: 18px;
@@ -387,8 +428,8 @@
 }
 .kt-price__row strong {
   font-family: var(--kt-display);
-  font-size: 48px;
-  font-weight: 700;
+  font-size: 44px;
+  font-weight: 800;
   letter-spacing: -0.02em;
   color: #ffaa20;
 }
@@ -460,6 +501,11 @@
   font-size: 20px;
   color: #ffd45a;
 }
+.kt .kt-cta,
+.kt .kt-cta span,
+.kt .kt-cta i {
+  color: #fff;
+}
 .kt-cta:hover {
   transform: translateY(-2px);
   box-shadow: 0 20px 36px -8px rgba(32, 62, 255, 0.45);
@@ -484,6 +530,15 @@
   height: 10px;
   border-radius: 50%;
   background: #2bb673;
+}
+.kt .kt-wa,
+.kt .kt-wa:hover,
+.kt .kt-wa:focus-visible {
+  font-family: "Inter", var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--kt-ink);
+  text-decoration: none;
 }
 .kt-wa:hover,
 .kt-faq__wa:hover {
@@ -514,7 +569,7 @@
   gap: 10px;
   padding: 12px 16px;
   border-radius: 14px;
-  background: linear-gradient(90deg, #fff1d6, #ffe3ee);
+  background: #ffe7ef;
   font-size: 13px;
   font-weight: 500;
 }
@@ -1616,4 +1671,59 @@
   .kt-cta {
     transition: none;
   }
+}
+
+.kt a.kt-cta,
+.kt a.kt-value__btn,
+.kt a.kt-banner__btn {
+  text-decoration: none;
+}
+
+/* ---------- motion helpers (Framer Motion wrappers that must not move the absolutely positioned art) ---------- */
+.kt-stage__scene {
+  position: absolute;
+  inset: 0;
+}
+.kt-stage__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.kt-stage__layer--mascot {
+  transform-origin: 82% 92%;
+}
+.kt-stage__layer--mascot .kt-stage__mascot {
+  pointer-events: auto;
+}
+.kt-cta {
+  position: relative;
+  overflow: hidden;
+}
+.kt-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: kt-shine 4.5s ease-in-out 2s infinite;
+  pointer-events: none;
+}
+@keyframes kt-shine {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+.kt-cta i {
+  display: inline-block;
+  transition: transform 200ms ease;
+}
+.kt-cta:hover i {
+  transform: translateX(5px);
+}
+.kt-faq__a {
+  overflow: hidden;
 }

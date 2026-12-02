@@ -22,6 +22,8 @@ import "@/styles/for-schools.css";
 import "@/styles/contact.css";
 import "@/styles/privacy.css";
 import "@/styles/kit.css";
+import "@/styles/checkout.css";
+import "@/styles/order-confirmed.css";
 import "@/styles/playful.css";
 import "@/styles/lead-modal.css";
 import { MotionProvider } from "@/components/motion/MotionProvider";

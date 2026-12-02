@@ -17,6 +17,8 @@ import * as HowItWorks from "@/pages/HowItWorks";
 import * as ForParents from "@/pages/ForParents";
 import * as Schools from "@/pages/Schools";
 import * as Kit from "@/pages/Kit";
+import * as Checkout from "@/pages/Checkout";
+import * as OrderConfirmed from "@/pages/OrderConfirmed";
 import * as Terms from "@/pages/Terms";
 import * as Testimonials from "@/pages/Testimonials";
 import * as NotFound from "@/pages/NotFound";
@@ -72,12 +74,19 @@ const routes = [
   ["/for-parents", ForParents],
   ["/schools", Schools],
   ["/kit", Kit],
+  ["/checkout", Checkout],
+  ["/order-confirmed", OrderConfirmed],
   ["/terms", Terms],
   ["/testimonials", Testimonials],
   ["*", NotFound],
 ];
 
 export default function App() {
+  // The checkout page has its own minimal header, so the site header and footer are hidden there.
+  const { pathname } = useLocation();
+  const bare = pathname.startsWith("/checkout");
+  // The lead pop-up must never interrupt paying or the confirmation that follows.
+  const noLead = bare || pathname.startsWith("/order-confirmed");
   return (
     <>
       <div className="scroll-progress" aria-hidden="true" />
@@ -86,7 +95,7 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to main content
       </a>
-      <Header />
+      {bare ? null : <Header />}
       <main id="main" tabIndex={-1} style={{ outline: "none" }}>
         <Routes>
           {routes.map(([path, mod]) => (
@@ -95,8 +104,8 @@ export default function App() {
           <Route path="/product" element={<ProductRedirect />} />
         </Routes>
       </main>
-      <Footer />
-      <LeadModal />
+      {bare ? null : <Footer />}
+      {noLead ? null : <LeadModal />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
     </>
   );

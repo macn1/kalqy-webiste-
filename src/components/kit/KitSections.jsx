@@ -1,30 +1,47 @@
+import Link from "@/components/common/Link";
 import { useState } from "react";
+import { AnimatePresence, m } from "framer-motion";
 import Image from "@/components/common/Image";
-import { LeadButton } from "@/components/lead/LeadButton";
 import { site } from "@/data/site";
+import { CountUp, GrowBar, Reveal, Stagger, StaggerItem } from "@/components/motion/primitives";
+import { Slide, Tap, Words } from "@/components/motion/playful";
+import { Float } from "@/components/motion/Float";
+
+const lift = { y: -8, transition: { type: "spring", stiffness: 300, damping: 20 } };
+const pop = { type: "spring", stiffness: 260, damping: 11 };
+
+function Head({ id, title, children, center }) {
+  return (
+    <Reveal as="header" className={`kt-head${center ? " kt-head--center" : ""}`}>
+      <Words as="h2" id={id}>
+        {title}
+      </Words>
+      {children}
+    </Reveal>
+  );
+}
 
 /* ---------- What's inside (bento) ---------- */
 export function KitInside() {
   return (
     <section className="kt-sec kt-inside" aria-labelledby="kt-inside-title">
       <div className="kt-wrap">
-        <header className="kt-head">
-          <h2 id="kt-inside-title">Four things your child gets, worth ₹20,000</h2>
+        <Head id="kt-inside-title" title="Four things your child gets, worth ₹20,000">
           <p>Hands-on toys, screen games that respond to every move, and an app that shows you how your child is growing.</p>
-        </header>
+        </Head>
 
-        <div className="kt-bento">
-          <article className="kt-card kt-card--toy">
+        <Stagger className="kt-bento" gap={0.12}>
+          <StaggerItem as="article" className="kt-card kt-card--toy" y={34} whileHover={lift}>
             <div className="kt-card__copy">
               <span className="kt-chip kt-chip--white"><i aria-hidden="true" />01 · HANDS-ON</span>
               <h3>Kinesthetic toy kit</h3>
               <p>Physical brain-development toys that turn learning into something children can hold, stack and move.</p>
             </div>
-            <Image className="kt-card__kit" src="/images/kit/play-kit.png" alt="" width={380} height={280} />
-            <Image className="kt-card__lion" src="/images/kit/lion.png" alt="" width={150} height={170} />
-          </article>
+            <Image className="kt-card__kit kt-float kt-float--2" src="/images/kit/play-kit.png" alt="" width={380} height={280} />
+            <Float className="kt-card__lion" src="/images/kit/lion.png" width={150} height={170} delay={0.2} from={{ x: 30, y: 20 }} />
+          </StaggerItem>
 
-          <article className="kt-card kt-card--app">
+          <StaggerItem as="article" className="kt-card kt-card--app" y={34} whileHover={lift}>
             <div className="kt-card__copy">
               <span className="kt-chip kt-chip--white"><i aria-hidden="true" />02 · FOR YOU</span>
               <h3>KALQY Parent App</h3>
@@ -35,34 +52,38 @@ export function KitInside() {
                 <b>Aarav’s progress</b>
                 <div className="kt-phone__score">
                   <small>Session score</small>
-                  <strong>86 / 100</strong>
+                  <strong>
+                    <CountUp to={86} duration={1.4} /> / 100
+                  </strong>
                 </div>
                 {[
                   ["Movement", 64, "#2bb673"],
                   ["Memory", 53, "#ffb31f"],
                   ["Balance", 58, "#ff4fa3"],
-                ].map(([n, w, c]) => (
+                ].map(([n, w, c], i) => (
                   <div className="kt-bar" key={n}>
                     <span>{n}</span>
-                    <i><em style={{ width: `${w}%`, background: c }} /></i>
+                    <i>
+                      <GrowBar as="em" delay={0.5 + i * 0.15} style={{ width: `${w}%`, background: c }} />
+                    </i>
                   </div>
                 ))}
               </div>
             </div>
-          </article>
+          </StaggerItem>
 
-          <article className="kt-card kt-card--games">
+          <StaggerItem as="article" className="kt-card kt-card--games" y={34} whileHover={lift}>
             <div className="kt-card__copy">
               <span className="kt-chip kt-chip--white"><i aria-hidden="true" />03 · ON SCREEN</span>
               <h3>KALQY movement games</h3>
               <p>English, science, colours and more. Children answer by jumping, reaching and balancing.</p>
             </div>
-            <Image className="kt-card__g kt-card__g--1" src="/images/kit/game-char-1.png" alt="" width={150} height={150} />
-            <Image className="kt-card__g kt-card__g--2" src="/images/kit/game-char-2.png" alt="" width={140} height={140} />
-            <Image className="kt-card__g kt-card__g--3" src="/images/kit/game-char-3.png" alt="" width={150} height={150} />
-          </article>
+            <Float className="kt-card__g kt-card__g--1" src="/images/kit/game-char-1.png" width={150} height={150} delay={0.1} bob={1} />
+            <Float className="kt-card__g kt-card__g--2" src="/images/kit/game-char-2.png" width={140} height={140} delay={0.3} bob={2} />
+            <Float className="kt-card__g kt-card__g--3" src="/images/kit/game-char-3.png" width={150} height={150} delay={0.5} bob={3} />
+          </StaggerItem>
 
-          <article className="kt-card kt-card--setup">
+          <StaggerItem as="article" className="kt-card kt-card--setup" y={34} whileHover={lift}>
             <div className="kt-card__copy">
               <span className="kt-chip kt-chip--white"><i aria-hidden="true" />04 · EASY START</span>
               <h3>Easy setup instructions</h3>
@@ -72,20 +93,22 @@ export function KitInside() {
               </p>
             </div>
             <Image className="kt-card__photo" src="/images/kit/thumb-5.png" alt="" width={230} height={210} />
-          </article>
-        </div>
+          </StaggerItem>
+        </Stagger>
 
-        <div className="kt-value">
+        <Reveal className="kt-value" y={30}>
           <p className="kt-value__text">
             <span>Total bundle value</span>
             <s>₹20,000</s>
             <i aria-hidden="true">→</i>
             <strong>Early bird ₹4,999</strong>
           </p>
-          <LeadButton className="kt-value__btn">
-            Claim early bird price <i aria-hidden="true">→</i>
-          </LeadButton>
-        </div>
+          <Tap>
+            <Link href="/checkout" className="kt-value__btn">
+              Claim early bird price <i aria-hidden="true">→</i>
+            </Link>
+          </Tap>
+        </Reveal>
       </div>
     </section>
   );
@@ -103,26 +126,30 @@ export function KitOrder() {
   return (
     <section className="kt-sec kt-order" aria-labelledby="kt-order-title">
       <div className="kt-wrap">
-        <header className="kt-head kt-head--center">
-          <h2 id="kt-order-title">How your early bird order works</h2>
+        <Head id="kt-order-title" title="How your early bird order works" center>
           <p>Order today at the early bird price. Your kit arrives with everything you need to get started.</p>
-        </header>
-        <ol className="kt-steps">
+        </Head>
+        <Stagger as="ol" className="kt-steps" gap={0.14}>
           {orderSteps.map((s) => (
-            <li className={`kt-step kt-step--${s.tone}`} key={s.n}>
+            <StaggerItem as="li" className={`kt-step kt-step--${s.tone}`} key={s.n} y={32} whileHover={{ y: -6 }}>
               <div className="kt-step__top">
-                <span className="kt-step__n">{s.n}</span>
+                <m.span
+                  className="kt-step__n"
+                  variants={{ hidden: { scale: 0, rotate: -30 }, show: { scale: 1, rotate: 0, transition: { ...pop, delay: 0.1 } } }}
+                >
+                  {s.n}
+                </m.span>
                 <span className="kt-step__tag">{s.tag}</span>
               </div>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
-            </li>
+            </StaggerItem>
           ))}
-        </ol>
-        <p className="kt-note">
+        </Stagger>
+        <Reveal as="p" className="kt-note" y={16}>
           <span aria-hidden="true">💬</span>
           Questions before you order? Our team answers on WhatsApp.
-        </p>
+        </Reveal>
       </div>
     </section>
   );
@@ -140,32 +167,32 @@ export function KitPlaying() {
   return (
     <section className="kt-sec kt-playing" aria-labelledby="kt-play-title">
       <div className="kt-wrap">
-        <header className="kt-head">
-          <h2 id="kt-play-title">Up and playing in three steps</h2>
-        </header>
-        <ul className="kt-play">
+        <Head id="kt-play-title" title="Up and playing in three steps" />
+        <Stagger as="ul" className="kt-play" gap={0.15}>
           {playSteps.map((s) => (
-            <li className="kt-play__card" key={s.n}>
+            <StaggerItem as="li" className="kt-play__card" key={s.n} y={36} whileHover={{ y: -8 }}>
               <Image src={`/images/kit/${s.img}.png`} alt="" width={380} height={230} />
               <div>
                 <p className="kt-play__n">STEP {s.n}</p>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </div>
-            </li>
+            </StaggerItem>
           ))}
-        </ul>
-        <div className="kt-needs">
+        </Stagger>
+        <Reveal className="kt-needs" y={20}>
           <b>All you need:</b>
-          <ul>
+          <Stagger as="ul" gap={0.08} delay={0.15}>
             {needs.map((n) => (
-              <li key={n}>
-                <span aria-hidden="true">✓</span>
+              <StaggerItem as="li" key={n} y={10}>
+                <m.span aria-hidden="true" variants={{ hidden: { scale: 0 }, show: { scale: 1, transition: pop } }}>
+                  ✓
+                </m.span>
                 {n}
-              </li>
+              </StaggerItem>
             ))}
-          </ul>
-        </div>
+          </Stagger>
+        </Reveal>
       </div>
     </section>
   );
@@ -183,11 +210,10 @@ export function KitWhy() {
   return (
     <section className="kt-sec kt-why" aria-labelledby="kt-why-title">
       <div className="kt-wrap">
-        <header className="kt-head kt-head--center">
-          <h2 id="kt-why-title">More than an app. More than toys.</h2>
+        <Head id="kt-why-title" title="More than an app. More than toys." center>
           <p>The KALQY Learning Kit brings both together, so children learn with their whole body.</p>
-        </header>
-        <div className="kt-table-wrap">
+        </Head>
+        <Reveal className="kt-table-wrap" y={28}>
           <table className="kt-table">
             <thead>
               <tr>
@@ -197,23 +223,26 @@ export function KitWhy() {
                 <th scope="col">Toys only</th>
               </tr>
             </thead>
-            <tbody>
+            <Stagger as="tbody" gap={0.12} delay={0.1}>
               {compare.map(([label, ...marks]) => (
-                <tr key={label}>
+                <StaggerItem as="tr" key={label} y={14}>
                   <th scope="row">{label}</th>
-                  {marks.map((m, i) => (
+                  {marks.map((mk, i) => (
                     <td key={i} className={i === 0 ? "is-kit" : ""}>
-                      <span className={`kt-mark${m === "✓" ? " is-yes" : m === "—" ? " is-no" : " is-some"}`}>
-                        <span aria-hidden="true">{m}</span>
-                        <span className="sr-only">{m === "✓" ? "Yes" : m === "—" ? "No" : "Partly"}</span>
-                      </span>
+                      <m.span
+                        className={`kt-mark${mk === "✓" ? " is-yes" : mk === "—" ? " is-no" : " is-some"}`}
+                        variants={{ hidden: { scale: 0.4, opacity: 0 }, show: { scale: 1, opacity: 1, transition: { ...pop, delay: 0.1 + i * 0.07 } } }}
+                      >
+                        <span aria-hidden="true">{mk}</span>
+                        <span className="sr-only">{mk === "✓" ? "Yes" : mk === "—" ? "No" : "Partly"}</span>
+                      </m.span>
                     </td>
                   ))}
-                </tr>
+                </StaggerItem>
               ))}
-            </tbody>
+            </Stagger>
           </table>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -254,33 +283,52 @@ export function KitFaq() {
   return (
     <section className="kt-sec kt-faq" aria-labelledby="kt-faq-title">
       <div className="kt-wrap kt-faq__grid">
-        <div className="kt-faq__left">
-          <h2 id="kt-faq-title">Before you order</h2>
+        <Slide from="left" className="kt-faq__left">
+          <Words as="h2" id="kt-faq-title">
+            Before you order
+          </Words>
           <p>Still unsure? Our team answers every question on WhatsApp.</p>
-          <a className="kt-faq__wa" href={site.whatsapp} target="_blank" rel="noopener noreferrer">
-            <i aria-hidden="true" />
-            Chat with our team
-          </a>
-          <Image className="kt-faq__char" src="/images/kit/lion.png" alt="" width={180} height={200} />
-        </div>
-        <ul className="kt-faq__list">
+          <Tap>
+            <a className="kt-faq__wa" href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+              <i aria-hidden="true" />
+              Chat with our team
+            </a>
+          </Tap>
+          <Float className="kt-faq__char" src="/images/kit/lion.png" width={180} height={200} delay={0.3} from={{ x: -30, y: 30 }} />
+        </Slide>
+        <Stagger as="ul" className="kt-faq__list" gap={0.08}>
           {faqs.map((f, i) => {
             const on = open === i;
             return (
-              <li className={`kt-q${on ? " is-open" : ""}`} key={f.q}>
+              <StaggerItem as="li" className={`kt-q${on ? " is-open" : ""}`} key={f.q} y={18}>
                 <h3>
                   <button type="button" aria-expanded={on} aria-controls={`kt-a-${i}`} onClick={() => setOpen(on ? -1 : i)}>
                     <span>{f.q}</span>
-                    <i aria-hidden="true">{on ? "−" : "+"}</i>
+                    <m.i aria-hidden="true" animate={{ rotate: on ? 180 : 0 }} transition={{ type: "spring", stiffness: 300, damping: 18 }}>
+                      {on ? "−" : "+"}
+                    </m.i>
                   </button>
                 </h3>
-                <p id={`kt-a-${i}`} hidden={!on}>
-                  {f.a}
-                </p>
-              </li>
+                <AnimatePresence initial={false}>
+                  {on ? (
+                    <m.div
+                      key="a"
+                      id={`kt-a-${i}`}
+                      className="kt-faq__a"
+                      role="region"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.32, ease: [0.22, 0.8, 0.2, 1] }}
+                    >
+                      <p>{f.a}</p>
+                    </m.div>
+                  ) : null}
+                </AnimatePresence>
+              </StaggerItem>
             );
           })}
-        </ul>
+        </Stagger>
       </div>
     </section>
   );
@@ -291,18 +339,27 @@ export function KitFinal() {
   return (
     <section className="kt-sec kt-final" aria-labelledby="kt-final-title">
       <div className="kt-wrap">
-        <div className="kt-banner">
+        <Reveal className="kt-banner" y={40}>
           <div className="kt-banner__copy">
-            <h2 id="kt-final-title">Get the ₹20,000 bundle for just ₹4,999</h2>
+            <Words as="h2" id="kt-final-title">
+              Get the ₹20,000 bundle for just ₹4,999
+            </Words>
             <p>Order today and save over ₹15,000. Easy setup instructions are included.</p>
-            <LeadButton className="kt-banner__btn">
-              Get my kit for ₹4,999 <i aria-hidden="true">→</i>
-            </LeadButton>
+            <Tap>
+              <Link href="/checkout" className="kt-banner__btn">
+                Get my kit for ₹4,999 <i aria-hidden="true">→</i>
+              </Link>
+            </Tap>
           </div>
-          <span className="kt-banner__sun" aria-hidden="true" />
-          <Image className="kt-banner__kit" src="/images/kit/play-kit.png" alt="" width={280} height={200} />
-          <Image className="kt-banner__boy" src="/images/kit/kalqy-pointing.png" alt="" width={240} height={360} />
-        </div>
+          <m.span
+            className="kt-banner__sun"
+            aria-hidden="true"
+            animate={{ scale: [1, 1.1, 1], opacity: [0.9, 1, 0.9] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <Image className="kt-banner__kit kt-float kt-float--2" src="/images/kit/play-kit.png" alt="" width={280} height={200} />
+          <Float className="kt-banner__boy" src="/images/kit/kalqy-pointing.png" width={240} height={360} delay={0.3} from={{ x: 50, y: 30 }} bob={3} />
+        </Reveal>
       </div>
     </section>
   );

@@ -1,6 +1,5 @@
 import Image from "@/components/common/Image";
 import Link from "@/components/common/Link";
-import { LeadButton } from "@/components/lead/LeadButton";
 import { CountText, CountUp, GrowBar, Parallax, Reveal, Stagger, StaggerItem } from "@/components/motion/primitives";
 
 const tabs = ["Child progress", "Results", "Therapist help"];
@@ -81,9 +80,9 @@ export function ParentAppSlideshow() {
           ))}
         </Stagger>
         <StaggerItem className="rd-app__actions">
-          <LeadButton className="rd-btn rd-btn--violet rd-btn--lg">
+          <Link href="/kit" className="rd-btn rd-btn--violet rd-btn--lg">
             Get the app with the Learning Kit
-          </LeadButton>
+          </Link>
           <p>Included free in the ₹4,999 Learning Kit</p>
         </StaggerItem>
       </Stagger>
